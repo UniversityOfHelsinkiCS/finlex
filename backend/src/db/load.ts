@@ -672,11 +672,16 @@ async function setImages(statuteUuid: string, docYear: number, docNumber: string
         console.error(`Failed to extract name from URI: ${uri}`);
         continue;
       }
+      const mimeType = result.headers['content-type']
+      if (typeof mimeType !== 'string') {
+        console.error(`Missing content-type for image: ${url}`);
+        continue;
+      }
       let imageUuid = uuidv4();
       const image: Image = {
         uuid: imageUuid,
         name: name,
-        mime_type: result.headers['content-type'],
+        mime_type: mimeType,
         content: Buffer.from(result.data as ArrayBuffer),
       }
 
